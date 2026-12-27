@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<rect width="1280" height="800" fill="#f4f6f1"/>
+<rect width="1280" height="48" fill="#1d2622"/>
+<circle cx="28" cy="24" r="7" fill="#ef6b57"/><circle cx="52" cy="24" r="7" fill="#f2c14e"/><circle cx="76" cy="24" r="7" fill="#7bc96f"/>
+<rect x="420" y="12" width="440" height="24" rx="12" fill="#2c3833"/>
+
+<rect x="60" y="100" width="360" height="600" rx="20" fill="#fff" stroke="#dde3d6" stroke-width="2"/>
+<circle cx="240" cy="210" r="70" fill="#c8662a" opacity=".8"/>
+<rect x="110" y="320" width="260" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="346" width="200" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="372" width="140" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="398" width="260" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="424" width="200" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="450" width="140" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="476" width="260" height="14" rx="7" fill="#c9d1c4"/><rect x="110" y="502" width="200" height="14" rx="7" fill="#c9d1c4"/>
+<rect x="450" y="100" width="770" height="280" rx="20" fill="#fff" stroke="#dde3d6" stroke-width="2"/>
+<rect x="490" y="150" width="680" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="176" width="620" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="202" width="560" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="228" width="680" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="254" width="620" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="280" width="560" height="14" rx="7" fill="#c9d1c4"/><rect x="490" y="306" width="680" height="14" rx="7" fill="#c9d1c4"/>
+<rect x="450" y="410" width="770" height="290" rx="20" fill="#fff" stroke="#dde3d6" stroke-width="2"/>
+<rect x="510" y="570" width="70" height="90" rx="8" fill="#3f7d20"/><rect x="620" y="510" width="70" height="150" rx="8" fill="#3f7d20"/><rect x="730" y="540" width="70" height="120" rx="8" fill="#3f7d20"/><rect x="840" y="460" width="70" height="200" rx="8" fill="#3f7d20"/><rect x="950" y="490" width="70" height="170" rx="8" fill="#3f7d20"/><rect x="1060" y="430" width="70" height="230" rx="8" fill="#3f7d20"/>
+<rect x="1010" y="740" width="250" height="40" rx="20" fill="#1d2622" opacity=".85"/>
+<text x="1135" y="766" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#fff" text-anchor="middle">Captura de ejemplo</text>
+<text x="40" y="780" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#c8662a" font-weight="700">CRM · Ficha de cliente</text>
+</svg>

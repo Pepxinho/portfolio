@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<rect width="1280" height="800" fill="#f4f6f1"/>
+<rect width="1280" height="48" fill="#1d2622"/>
+<circle cx="28" cy="24" r="7" fill="#ef6b57"/><circle cx="52" cy="24" r="7" fill="#f2c14e"/><circle cx="76" cy="24" r="7" fill="#7bc96f"/>
+<rect x="420" y="12" width="440" height="24" rx="12" fill="#2c3833"/>
+
+<rect x="340" y="110" width="600" height="580" rx="24" fill="#fff" stroke="#dde3d6" stroke-width="2"/>
+<rect x="400" y="160" width="300" height="34" rx="8" fill="#14201b"/>
+<rect x="400" y="240" width="480" height="56" rx="10" fill="#eef1ea" stroke="#d3dacd"/><rect x="400" y="330" width="480" height="56" rx="10" fill="#eef1ea" stroke="#d3dacd"/><rect x="400" y="420" width="480" height="56" rx="10" fill="#eef1ea" stroke="#d3dacd"/><rect x="400" y="510" width="480" height="56" rx="10" fill="#eef1ea" stroke="#d3dacd"/>
+<rect x="400" y="610" width="480" height="56" rx="28" fill="#3f7d20"/>
+<rect x="1010" y="740" width="250" height="40" rx="20" fill="#1d2622" opacity=".85"/>
+<text x="1135" y="766" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#fff" text-anchor="middle">Captura de ejemplo</text>
+<text x="40" y="780" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#3f7d20" font-weight="700">Landing · Formulario de contacto</text>
+</svg>

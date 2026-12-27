@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<rect width="1280" height="800" fill="#f4f6f1"/>
+<rect width="1280" height="48" fill="#1d2622"/>
+<circle cx="28" cy="24" r="7" fill="#ef6b57"/><circle cx="52" cy="24" r="7" fill="#f2c14e"/><circle cx="76" cy="24" r="7" fill="#7bc96f"/>
+<rect x="420" y="12" width="440" height="24" rx="12" fill="#2c3833"/>
+
+<polyline points="100,620 260,520 420,560 580,400 740,430 900,300 1060,330 1180,220" fill="none" stroke="#3f7d20" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="100,660 260,610 420,600 580,540 740,520 900,470 1060,480 1180,420" fill="none" stroke="#c8662a" stroke-width="6" stroke-dasharray="14 10"/>
+<rect x="100" y="100" width="250" height="90" rx="14" fill="#fff" stroke="#dde3d6"/><rect x="120" y="125" width="120" height="16" rx="8" fill="#c9d1c4"/><rect x="120" y="152" width="80" height="22" rx="8" fill="#14201b"/><rect x="380" y="100" width="250" height="90" rx="14" fill="#fff" stroke="#dde3d6"/><rect x="400" y="125" width="120" height="16" rx="8" fill="#c9d1c4"/><rect x="400" y="152" width="80" height="22" rx="8" fill="#14201b"/><rect x="660" y="100" width="250" height="90" rx="14" fill="#fff" stroke="#dde3d6"/><rect x="680" y="125" width="120" height="16" rx="8" fill="#c9d1c4"/><rect x="680" y="152" width="80" height="22" rx="8" fill="#14201b"/><rect x="940" y="100" width="250" height="90" rx="14" fill="#fff" stroke="#dde3d6"/><rect x="960" y="125" width="120" height="16" rx="8" fill="#c9d1c4"/><rect x="960" y="152" width="80" height="22" rx="8" fill="#14201b"/>
+<rect x="1010" y="740" width="250" height="40" rx="20" fill="#1d2622" opacity=".85"/>
+<text x="1135" y="766" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#fff" text-anchor="middle">Captura de ejemplo</text>
+<text x="40" y="780" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#c8662a" font-weight="700">CRM · Reporte de ventas</text>
+</svg>
