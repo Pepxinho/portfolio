@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const logo = `${import.meta.env.BASE_URL}icons/react.svg`
-const TARGET = '.card'
+const TARGET = '.card:not(.card-soon)'
 
 // Reemplaza el puntero por el logo de React girando cuando pasás o hacés clic sobre un proyecto.
 // En pantallas táctiles aparece un momento donde tocaste.

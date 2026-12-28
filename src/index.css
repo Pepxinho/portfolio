@@ -227,7 +227,7 @@ img { max-width: 100%; display: block; }
 
 /* Puntero con el logo de React sobre los proyectos */
 @media (pointer: fine) {
-  .rc-enabled .card, .rc-enabled .card * { cursor: none; }
+  .rc-enabled .card:not(.card-soon), .rc-enabled .card:not(.card-soon) * { cursor: none; }
 }
 .react-cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; width: 0; height: 0; }
 .react-cursor .rc-inner { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; opacity: 0; transform: scale(.3); transition: opacity .2s ease, transform .25s var(--ease); }
@@ -255,3 +255,16 @@ img { max-width: 100%; display: block; }
 .cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .cv-list li { display: flex; flex-direction: column; }
 .cv-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+
+/* Tarjetas de "Próximamente" */
+.card-soon { border-style: dashed; }
+.card-soon:hover { transform: none; box-shadow: none; border-color: var(--border); }
+.soon-thumb {
+  background: linear-gradient(120deg, var(--surface-2) 30%, color-mix(in srgb, var(--accent) 22%, var(--surface-2)) 50%, var(--surface-2) 70%);
+  background-size: 250% 100%;
+  animation: soon-shimmer 3.5s ease-in-out infinite;
+}
+.soon-label { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+.card-soon h3 { color: var(--muted); }
+@keyframes soon-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .soon-thumb { animation: none; } }

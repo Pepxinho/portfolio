@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { projects } from '../data/projects.js'
+import { projects, upcomingCount } from '../data/projects.js'
 import Reveal from './Reveal.jsx'
 import ProjectModal from './ProjectModal.jsx'
 
@@ -26,7 +26,7 @@ export default function Projects() {
     <section id="proyectos" className="container section">
       <Reveal as="h2" className="section-title">Proyectos</Reveal>
       <Reveal as="p" className="section-lead" delay={100}>
-        Tocá un proyecto para verlo completo: capturas, herramientas y documentación. Los marcados como ejemplo son de muestra.
+        Tocá un proyecto para verlo completo: capturas, herramientas y documentación.
       </Reveal>
       <Reveal className="filters" delay={150}>
         {filters.map((f) => (
@@ -54,7 +54,18 @@ export default function Projects() {
             </button>
           </Reveal>
         ))}
-        {visible.length === 0 && <p className="muted">Todavía no hay proyectos en esta categoría.</p>}
+        {Array.from({ length: upcomingCount }, (_, i) => (
+          <Reveal as="article" key={`soon-${i}`} className="card card-soon" delay={200 + (visible.length + i) * 100} aria-label="Próximamente">
+            <div className="thumb soon-thumb">
+              <span className="soon-label">Próximamente</span>
+            </div>
+            <div className="card-body">
+              <span className="badge">En desarrollo</span>
+              <h3>Nuevo proyecto en camino</h3>
+              <p>Estoy trabajando en lo próximo que va a sumarse a este portfolio.</p>
+            </div>
+          </Reveal>
+        ))}
       </div>
       {selected && (
         <ProjectModal project={selected} origin={origin} onClose={() => setSelected(null)} />
