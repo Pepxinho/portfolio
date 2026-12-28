@@ -24,31 +24,33 @@ export const officialDocs = {
 
 export const projects = [
   {
-    slug: 'landing',
-    title: '[Landing page de producto]',
-    summary: 'Página de lanzamiento con llamado a la acción, beneficios y formulario de contacto.',
+    slug: 'hollyland',
+    title: 'Hollyland en Uruguay',
+    summary: 'Landing de marca para Hollyland, sin precios, que lleva a comercios de Uruguay con Ofimax como vendedor principal.',
     description:
-      'Una landing pensada para convertir visitas en contactos. Presenta el producto en la portada, explica los beneficios en tres bloques y cierra con un formulario que valida los datos antes de enviarlos. Está optimizada para celulares y carga rápido.',
+      'Una landing conceptual para la marca Hollyland: micrófonos LARK, video Pyro, intercomunicadores Solidcom y cámaras. Tiene una portada con un titular que va rotando entre tipos de usuario, un explorador de productos con ficha detallada, un recomendador que sugiere equipos según el uso y una sección de dónde comprar en Uruguay, con Ofimax destacado. No muestra precios: cada botón de compra lleva al comercio. Es un proyecto de portfolio y no un sitio oficial de la marca.',
     category: 'frontend',
     year: '2026',
     role: 'Diseño y desarrollo',
     images: [
-      { src: './proyectos/landing-1.svg', caption: 'Portada con el mensaje principal y los botones de acción.' },
-      { src: './proyectos/landing-2.svg', caption: 'Beneficios del producto en tres bloques.' },
-      { src: './proyectos/landing-3.svg', caption: 'Formulario de contacto con validación.' },
+      { src: './proyectos/hollyland-1.jpg', caption: 'Portada con la foto oficial y el titular que rota entre creadores, periodistas, docentes y productoras.' },
+      { src: './proyectos/hollyland-2.jpg', caption: 'Productos por línea, con cifras clave y botones para comprar o ver la ficha.' },
+      { src: './proyectos/hollyland-3.jpg', caption: 'Ficha del producto en una ventana emergente, con especificaciones y dónde comprarlo.' },
+      { src: './proyectos/hollyland-4.jpg', caption: 'Recomendador: elegís para qué lo vas a usar y te sugiere dos equipos.' },
+      { src: './proyectos/hollyland-5.jpg', caption: 'Dónde comprar, con Ofimax como vendedor principal y acceso directo a cada producto.' },
     ],
     stack: [
-      { name: 'HTML5', icon: 'html5', role: 'Estructura semántica de la página y del formulario, para que sea accesible y buena para el SEO.' },
-      { name: 'CSS3', icon: 'css3', role: 'Diseño responsive con Grid y Flexbox, y las animaciones de entrada de cada sección.' },
-      { name: 'JavaScript', icon: 'javascript', role: 'Validación del formulario y envío de los datos sin recargar la página.' },
+      { name: 'React', icon: 'react', role: 'Componentes de cada sección, la ficha emergente y el recomendador, con los productos y comercios cargados desde un solo archivo de datos.' },
+      { name: 'JavaScript', icon: 'javascript', role: 'El titular que rota, los filtros por uso, las animaciones al bajar y el cierre de la ficha con teclado.' },
+      { name: 'CSS3', icon: 'css3', role: 'Diseño adaptable a celular, modo claro y oscuro según el sistema y animaciones que respetan la opción de reducir movimiento.' },
+      { name: 'GitHub', icon: 'github', role: 'Repositorio del código y publicación automática en GitHub Pages en cada cambio.' },
     ],
     docs: [
-      { label: 'README del proyecto', href: '#' },
-      { label: 'Guía de instalación', href: '#' },
+      { label: 'README del proyecto', href: 'https://github.com/Pepxinho/hollyland-landing#readme' },
+      { label: 'Repositorio en GitHub', href: 'https://github.com/Pepxinho/hollyland-landing' },
     ],
-    demo: '#',
-    code: '#',
-    example: true,
+    demo: 'https://pepxinho.github.io/hollyland-landing/',
+    code: 'https://github.com/Pepxinho/hollyland-landing',
   },
   {
     slug: 'crm',
