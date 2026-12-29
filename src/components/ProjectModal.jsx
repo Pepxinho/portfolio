@@ -5,15 +5,20 @@ import { officialDocs } from '../data/projects.js'
 
 const iconUrl = (name) => `${import.meta.env.BASE_URL}icons/${name}.svg`
 
-// Vista ampliada de un proyecto. Se abre con una animación desde la tarjeta elegida.
+// Vista ampliada de un proyecto, como una ventana de terminal que crece desde la tarjeta elegida.
 export default function ProjectModal({ project, origin, onClose }) {
   const [open, setOpen] = useState(false)
   const panelRef = useRef(null)
 
+  const close = () => {
+    setOpen(false)
+    setTimeout(onClose, 320)
+  }
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const raf = requestAnimationFrame(() => setOpen(true))
+    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)))
     panelRef.current?.focus()
     const onKey = (e) => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
@@ -25,78 +30,59 @@ export default function ProjectModal({ project, origin, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const close = () => {
-    setOpen(false)
-    setTimeout(onClose, 320)
-  }
-
-  // Punto desde donde "crece" la vista: el centro de la tarjeta que se tocó.
-  const originStyle = origin
-    ? { '--ox': `${origin.x}px`, '--oy': `${origin.y}px` }
-    : {}
+  const originStyle = origin ? { '--ox': `${origin.x}px`, '--oy': `${origin.y}px` } : {}
 
   return createPortal(
-    <div className={`modal-backdrop ${open ? 'open' : ''}`} onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
-      <article
-        ref={panelRef}
-        className="modal-panel"
-        style={originStyle}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        tabIndex={-1}
-      >
-        <button type="button" className="modal-close" onClick={close} aria-label="Cerrar">✕</button>
-
-        <header className="modal-head">
-          <p className="eyebrow">{project.role} · {project.year}</p>
+    <div className={`modal ${open ? 'open' : ''}`} onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
+      <article ref={panelRef} className="panel" style={originStyle} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}>
+        <div className="term-bar">
+          <i /><i /><i /><span className="title">~/proyectos/{project.slug}/README.md</span>
+          <button type="button" className="panel-close" onClick={close} aria-label="Cerrar">esc ✕</button>
+        </div>
+        <div className="panel-in">
+          <h3>// {project.role.toLowerCase()} · {project.year}</h3>
           <h2 id="modal-title">{project.title}</h2>
-          <p className="muted">{project.summary}</p>
-        </header>
+          <p className="sub">{project.summary}</p>
 
-        <Carousel images={project.images} title={project.title} />
+          <Carousel images={project.images} title={project.title} />
 
-        <div className="modal-body">
-          <section>
-            <h3>Qué hace</h3>
-            <p>{project.description}</p>
-            <div className="modal-links">
-              <a className="btn btn-primary" href={project.demo} target="_blank" rel="noreferrer">Ver sitio</a>
-              <a className="btn btn-ghost" href={project.code} target="_blank" rel="noreferrer">Ver código</a>
+          <div className="pgrid">
+            <div>
+              <h3>// qué hace</h3>
+              <p>{project.description}</p>
+              <div className="plinks">
+                <a className="btn btn-primary" href={project.demo} target="_blank" rel="noreferrer">ver_sitio()</a>
+                <a className="btn btn-ghost" href={project.code} target="_blank" rel="noreferrer">ver_codigo()</a>
+              </div>
             </div>
-          </section>
+            <aside className="docs">
+              <h3>// documentación</h3>
+              <ul>
+                {project.docs.map((d) => (
+                  <li key={d.label}><a href={d.href} target="_blank" rel="noreferrer">{d.label} ↗</a></li>
+                ))}
+              </ul>
+            </aside>
+          </div>
 
-          <aside className="modal-docs">
-            <h3>Documentación</h3>
+          <section className="pstack">
+            <h3>// herramientas y qué hace cada una</h3>
             <ul>
-              {project.docs.map((d) => (
-                <li key={d.label}>
-                  <a href={d.href} target="_blank" rel="noreferrer">{d.label} <span aria-hidden="true">↗</span></a>
+              {project.stack.map((s) => (
+                <li key={s.name}>
+                  <img src={iconUrl(s.icon)} alt="" width="30" height="30" />
+                  <div>
+                    <strong>{s.name}</strong>
+                    <p>{s.role}</p>
+                    {officialDocs[s.icon] && (
+                      <a className="doc-link" href={officialDocs[s.icon]} target="_blank" rel="noreferrer">documentación oficial ↗</a>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
-          </aside>
+          </section>
         </div>
-
-        <section className="modal-stack">
-          <h3>Herramientas y qué hace cada una</h3>
-          <ul>
-            {project.stack.map((s) => (
-              <li key={s.name}>
-                <span className="skill-icon"><img src={iconUrl(s.icon)} alt="" width="28" height="28" /></span>
-                <div>
-                  <strong>{s.name}</strong>
-                  <p>{s.role}</p>
-                  {officialDocs[s.icon] && (
-                    <a href={officialDocs[s.icon]} target="_blank" rel="noreferrer" className="doc-link">
-                      Documentación oficial ↗
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
       </article>
     </div>,
     document.body,

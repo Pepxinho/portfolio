@@ -1,66 +1,75 @@
-import { useState } from 'react'
-import { skills, skillCategories } from '../data/skills.js'
+import { useEffect, useRef, useState } from 'react'
+import { skills } from '../data/skills.js'
 import Reveal from './Reveal.jsx'
 
 const iconUrl = (name) => `${import.meta.env.BASE_URL}icons/${name}.svg`
 
-export default function Skills() {
-  const [category, setCategory] = useState('todas')
-  const [selected, setSelected] = useState(null)
+// Carpetas de la "terminal" y qué categorías de skills.js entran en cada una.
+const dirs = [
+  { label: 'frontend/', cats: ['frontend'] },
+  { label: 'backend/', cats: ['backend'] },
+  { label: 'datos/ · versiones/', cats: ['datos', 'versiones'] },
+]
 
-  const current = skills.find((s) => s.name === selected)
-  const isDimmed = (s) => category !== 'todas' && s.category !== category
+// Herramientas como salida de "ls": al pasar el mouse o tocar una, aparece un globo
+// con su descripción y la terminal escribe sola un "man" con lo que hace.
+export default function Skills() {
+  const [current, setCurrent] = useState(null)
+  const [typed, setTyped] = useState('')
+  const timer = useRef(null)
+
+  useEffect(() => {
+    clearInterval(timer.current)
+    if (!current) return
+    let i = 0
+    setTyped('')
+    timer.current = setInterval(() => {
+      i += 2
+      setTyped(current.detail.slice(0, i))
+      if (i >= current.detail.length) clearInterval(timer.current)
+    }, 18)
+    return () => clearInterval(timer.current)
+  }, [current])
 
   return (
-    <section id="herramientas" className="container section">
-      <Reveal as="h2" className="section-title">Herramientas</Reveal>
-      <Reveal as="p" className="section-lead" delay={100}>
-        Lo que uso para llevar una idea a un sitio que funciona. Pasá el cursor o tocá una para ver para qué la uso.
+    <section id="stack" className="section">
+      <Reveal className="sec-head"><span className="path">02 // stack</span><h2>Herramientas</h2></Reveal>
+      <Reveal className="code-card tools-card" delay={100}>
+        <div className="card-cmd">
+          <span className="accent">$</span> ls ./stack --con-logos <span style={{ opacity: .7 }}>· pasá el mouse o tocá una herramienta</span>
+        </div>
+        <ul className="term-list">
+          {dirs.map((dir) => [
+            <li key={dir.label} className="dir">{dir.label}</li>,
+            ...skills
+              .filter((s) => dir.cats.includes(s.category))
+              .map((s) => (
+                <li key={s.name}>
+                  <button
+                    type="button"
+                    className={`tool ${current?.name === s.name ? 'on' : ''}`}
+                    data-tip={s.detail}
+                    onMouseEnter={() => setCurrent(s)}
+                    onFocus={() => setCurrent(s)}
+                    onClick={() => setCurrent(s)}
+                  >
+                    <img src={iconUrl(s.icon)} alt="" width="26" height="26" loading="lazy" />
+                    {s.name}
+                  </button>
+                </li>
+              )),
+          ])}
+        </ul>
+        <p className="man" aria-live="polite">
+          <span className="accent">$</span> man{' '}
+          {current ? (
+            <><b>{current.icon}</b> <span className="out">→ {typed}</span></>
+          ) : (
+            <span className="out">elegí una herramienta</span>
+          )}{' '}
+          <span className="cur" />
+        </p>
       </Reveal>
-
-      <Reveal className="skill-tabs" delay={150} role="tablist" aria-label="Filtrar herramientas">
-        {skillCategories.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="tab"
-            aria-selected={category === c.id}
-            onClick={() => setCategory(c.id)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </Reveal>
-
-      <ul className="skill-wall">
-        {skills.map((s, i) => (
-          <Reveal as="li" key={s.name} delay={200 + i * 50} className={isDimmed(s) ? 'dimmed' : ''}>
-            <button
-              type="button"
-              className={`skill-chip ${selected === s.name ? 'active' : ''}`}
-              onMouseEnter={() => setSelected(s.name)}
-              onFocus={() => setSelected(s.name)}
-              onClick={() => setSelected(s.name)}
-              tabIndex={isDimmed(s) ? -1 : 0}
-            >
-              <span className="skill-icon">
-                <img src={iconUrl(s.icon)} alt="" width="30" height="30" loading="lazy" />
-              </span>
-              <span className="skill-name">{s.name}</span>
-            </button>
-          </Reveal>
-        ))}
-      </ul>
-
-      <p className="skill-detail" aria-live="polite">
-        {current ? (
-          <>
-            <strong>{current.name}</strong> {current.detail}
-          </>
-        ) : (
-          <span className="muted">Elegí una herramienta para ver el detalle.</span>
-        )}
-      </p>
     </section>
   )
 }

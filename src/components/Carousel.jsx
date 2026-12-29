@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Carrete de imágenes con flechas, puntos, miniaturas, teclado y deslizamiento en el celular.
+// Carrete de capturas con flechas, miniaturas, teclado y deslizamiento en el celular.
 export default function Carousel({ images, title }) {
   const [index, setIndex] = useState(0)
   const touchX = useRef(null)
   const count = images.length
-
   const go = (i) => setIndex((i + count) % count)
 
   useEffect(() => {
@@ -20,9 +19,9 @@ export default function Carousel({ images, title }) {
   if (count === 0) return null
 
   return (
-    <div className="carousel" aria-roledescription="carrete" aria-label={`Imágenes de ${title}`}>
+    <div aria-roledescription="carrete" aria-label={`Imágenes de ${title}`}>
       <div
-        className="carousel-viewport"
+        className="car"
         onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
         onTouchEnd={(e) => {
           if (touchX.current === null) return
@@ -31,34 +30,28 @@ export default function Carousel({ images, title }) {
           touchX.current = null
         }}
       >
-        <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        <div className="track" style={{ transform: `translateX(-${index * 100}%)` }}>
           {images.map((img, i) => (
-            <figure key={img.src} className="carousel-slide" aria-hidden={i !== index}>
+            <figure key={img.src} aria-hidden={i !== index}>
               <img src={img.src} alt={img.caption} loading={i === 0 ? 'eager' : 'lazy'} />
             </figure>
           ))}
         </div>
         {count > 1 && (
           <>
-            <button type="button" className="carousel-arrow prev" onClick={() => go(index - 1)} aria-label="Imagen anterior">‹</button>
-            <button type="button" className="carousel-arrow next" onClick={() => go(index + 1)} aria-label="Imagen siguiente">›</button>
+            <button type="button" className="arr prev" onClick={() => go(index - 1)} aria-label="Imagen anterior">‹</button>
+            <button type="button" className="arr next" onClick={() => go(index + 1)} aria-label="Imagen siguiente">›</button>
           </>
         )}
       </div>
-      <div className="carousel-meta">
-        <p className="carousel-caption">{images[index].caption}</p>
-        <span className="carousel-count">{index + 1} / {count}</span>
+      <div className="car-meta">
+        <span>{images[index].caption}</span>
+        <span className="cnt">{index + 1} / {count}</span>
       </div>
       {count > 1 && (
-        <div className="carousel-thumbs">
+        <div className="thumbs">
           {images.map((img, i) => (
-            <button
-              key={img.src}
-              type="button"
-              className={i === index ? 'active' : ''}
-              onClick={() => go(i)}
-              aria-label={`Ver imagen ${i + 1}`}
-            >
+            <button key={img.src} type="button" className={i === index ? 'on' : ''} onClick={() => go(i)} aria-label={`Ver imagen ${i + 1}`}>
               <img src={img.src} alt="" />
             </button>
           ))}
